@@ -3,10 +3,11 @@
 import { useState } from "react";
 import clsx from "clsx";
 import { AddPaymentForm } from "@/components/AddPaymentForm";
+import type { Decimal } from "@prisma/client/runtime";
 
 interface Payment {
   id: string;
-  amount: string | number;
+  amount: string | number | Decimal;
   paymentDate: string | Date;
   note: string | null;
 }
@@ -15,8 +16,8 @@ interface CustomerRow {
   id: string;
   fullName: string;
   phoneNumber: string;
-  totalAmount: string | number;
-  paidAmount: string | number;
+  totalAmount: string | number | Decimal;
+  paidAmount: string | number | Decimal;
   dueDate: string | Date;
   paymentPlan: string;
   status: string;
