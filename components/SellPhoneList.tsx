@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { SellModal } from "@/components/SellModal";
+import type { Prisma } from "@prisma/client";
+
+type Decimal = Prisma.Decimal;
 
 interface PhoneRow {
   id: string;
@@ -10,7 +13,7 @@ interface PhoneRow {
   color: string;
   storageGB: number;
   imei: string;
-  salePrice: string | number;
+  salePrice: string | number | Decimal;
 }
 
 interface SellPhoneListProps {
@@ -18,7 +21,7 @@ interface SellPhoneListProps {
   branchId: string;
 }
 
-function formatSum(value: string | number) {
+function formatSum(value: string | number | Decimal) {
   return Number(value).toLocaleString("uz-UZ") + " so'm";
 }
 

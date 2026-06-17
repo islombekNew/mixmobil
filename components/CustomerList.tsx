@@ -3,7 +3,9 @@
 import { useState } from "react";
 import clsx from "clsx";
 import { AddPaymentForm } from "@/components/AddPaymentForm";
-import type { Decimal } from "@prisma/client/runtime";
+import type { Prisma } from "@prisma/client";
+
+type Decimal = Prisma.Decimal;
 
 interface Payment {
   id: string;
@@ -42,7 +44,7 @@ const paymentPlanLabels: Record<string, string> = {
   MONTHLY: "Oylik",
 };
 
-function formatSum(value: string | number) {
+function formatSum(value: string | number | Decimal) {
   return Number(value).toLocaleString("uz-UZ") + " so'm";
 }
 

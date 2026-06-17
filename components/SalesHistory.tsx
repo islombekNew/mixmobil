@@ -1,8 +1,11 @@
 import clsx from "clsx";
+import type { Prisma } from "@prisma/client";
+
+type Decimal = Prisma.Decimal;
 
 interface SaleRow {
   id: string;
-  finalPrice: string | number;
+  finalPrice: string | number | Decimal;
   paymentType: string;
   saleDate: string | Date;
   phone: { model: string; brand: string; imei: string };
@@ -20,7 +23,7 @@ const paymentTypeLabels: Record<string, string> = {
   CREDIT: "Kredit",
 };
 
-function formatSum(value: string | number) {
+function formatSum(value: string | number | Decimal) {
   return Number(value).toLocaleString("uz-UZ") + " so'm";
 }
 

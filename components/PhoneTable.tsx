@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
+import type { Prisma } from "@prisma/client";
+
+type Decimal = Prisma.Decimal;
 
 interface PhoneRow {
   id: string;
@@ -12,8 +15,8 @@ interface PhoneRow {
   storageGB: number;
   imei: string;
   condition: string;
-  costPrice: string | number | null;
-  salePrice: string | number;
+  costPrice: string | number | Decimal | null;
+  salePrice: string | number | Decimal;
   status: string;
   addedBy: { id: string; name: string };
 }
@@ -29,7 +32,7 @@ const conditionLabels: Record<string, string> = {
   REFURBISHED: "Qayta tiklangan",
 };
 
-function formatSum(value: string | number | null) {
+function formatSum(value: string | number | Decimal | null) {
   if (value === null) return "—";
   return Number(value).toLocaleString("uz-UZ") + " so'm";
 }

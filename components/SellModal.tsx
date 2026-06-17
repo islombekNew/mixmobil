@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import type { Prisma } from "@prisma/client";
+
+type Decimal = Prisma.Decimal;
 
 interface PhoneRow {
   id: string;
   model: string;
   brand: string;
-  salePrice: string | number;
+  salePrice: string | number | Decimal;
 }
 
 interface SellModalProps {
